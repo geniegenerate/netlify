@@ -34,7 +34,8 @@
             "namespace": "android_app",
             "package_name": "com.geniegenerate.app",
             "sha256_cert_fingerprints": [
-                "E5:14:6C:A1:87:27:13:5F:C1:63:74:87:86:89:7C:CE:4E:0A:4D:9B:D7:B7:EE:75:23:B4:ED:E5:3B:31:E5:65"
+                "E5:14:6C:A1:87:27:13:5F:C1:63:74:87:86:89:7C:CE:4E:0A:4D:9B:D7:B7:EE:75:23:B4:ED:E5:3B:31:E5:65",
+                "6B:26:C8:8C:AD:03:0D:65:50:F2:9B:AC:42:7D:EE:41:3A:7D:24:70:18:55:32:BA:EB:A9:B8:E9:41:C6:62:9E"
             ]
         }
     }

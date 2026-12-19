@@ -11,6 +11,9 @@ import { onRequest } from '../../functions/.well-known/assetlinks.json.js';
 
 const servedFile = await readFile(new URL('../../assetlinks.json', import.meta.url), 'utf8');
 const PROD_FP = 'E5:14:6C:A1:87:27:13:5F:C1:63:74:87:86:89:7C:CE:4E:0A:4D:9B:D7:B7:EE:75:23:B4:ED:E5:3B:31:E5:65';
+// Play rotated the prod signing key (seen 2026-12-19): Android 17 reports this cert, with E5:14 as
+// a past signature. Google's Digital Asset Links API matches the CURRENT cert only, so both are listed.
+const ROTATED_FP = '6B:26:C8:8C:AD:03:0D:65:50:F2:9B:AC:42:7D:EE:41:3A:7D:24:70:18:55:32:BA:EB:A9:B8:E9:41:C6:62:9E';
 const DEBUG_FP_PREFIX = 'BF:BC:60:46';
 
 function context(host, { assetStatus = 200 } = {}) {
@@ -44,7 +47,7 @@ test('link. (prod RP ID host) vouches for the Play-signed prod package only', as
     assert.equal(res.status, 200);
     assert.deepEqual(ctx.fetched, ['/assetlinks.json']);
     assert.deepEqual(packages(body), ['com.geniegenerate.app']);
-    assert.deepEqual(body[0].target.sha256_cert_fingerprints, [PROD_FP]);
+    assert.deepEqual(body[0].target.sha256_cert_fingerprints, [PROD_FP, ROTATED_FP]);
     assert.ok(!JSON.stringify(body).includes(DEBUG_FP_PREFIX), 'debug cert must not appear on link.');
     assert.deepEqual(body[0].relation.sort(), [
         'delegate_permission/common.get_login_creds',

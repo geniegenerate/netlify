@@ -29,6 +29,8 @@ readonly TLS_HOSTS=(geniegenerate.com app.geniegenerate.com link.geniegenerate.c
 readonly WELLKNOWN_HOST="link.geniegenerate.com"
 readonly PROD_PACKAGE="com.geniegenerate.app"
 readonly PROD_FINGERPRINT="E5:14:6C:A1:87:27:13:5F:C1:63:74:87:86:89:7C:CE:4E:0A:4D:9B:D7:B7:EE:75:23:B4:ED:E5:3B:31:E5:65"
+# Play rotated the prod signing key; the current cert must be listed too (DAL API matches it only).
+readonly ROTATED_FINGERPRINT="6B:26:C8:8C:AD:03:0D:65:50:F2:9B:AC:42:7D:EE:41:3A:7D:24:70:18:55:32:BA:EB:A9:B8:E9:41:C6:62:9E"
 readonly TEAM_ID="RQ4GFMSFAQ"
 
 # ---- thresholds (days) ----
@@ -115,6 +117,11 @@ else
             crit "$PROD_PACKAGE fingerprint MISMATCH. expected $PROD_FINGERPRINT / served $(printf '%s' "$got" | tr '\n' ' ')"
         else
             note "$PROD_PACKAGE carries the Play App Signing fingerprint"
+        fi
+        if [[ -n $got ]] && ! printf '%s\n' "$got" | grep -qxF "$ROTATED_FINGERPRINT"; then
+            crit "$PROD_PACKAGE is MISSING the rotated Play signing fingerprint $ROTATED_FINGERPRINT — passkeys break where the current cert is checked"
+        elif [[ -n $got ]]; then
+            note "$PROD_PACKAGE carries the rotated Play signing fingerprint"
         fi
         # link. is prod's passkey RP ID host: it must vouch for NOTHING but the Play-signed
         # prod package. Extra entries (the debug-key .dev/.staging builds) hand prod saved
